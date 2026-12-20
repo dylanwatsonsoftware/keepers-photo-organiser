@@ -79,9 +79,9 @@ public final class AsyncThumbnailLoader implements AutoCloseable {
             Consumer<Bitmap> onLoaded) {
         target.setTag(uri);
         background.execute(() -> {
-            deliver(target, uri, loadSafely(source, uri, previewSize), false, onLoaded);
+            deliver(target, uri, loadSafely(source, uri, previewSize), onLoaded);
             if (fullSize > previewSize) {
-                deliver(target, uri, loadSafely(fullSource, uri, fullSize), true, onLoaded);
+                deliver(target, uri, loadSafely(fullSource, uri, fullSize), onLoaded);
             }
         });
     }
@@ -111,14 +111,11 @@ public final class AsyncThumbnailLoader implements AutoCloseable {
         });
     }
 
-    private void deliver(ImageView target, Uri uri, Bitmap bitmap, boolean crossfade,
-            Consumer<Bitmap> onLoaded) {
+    private void deliver(ImageView target, Uri uri, Bitmap bitmap, Consumer<Bitmap> onLoaded) {
         main.execute(() -> {
             if (!uri.equals(target.getTag())) return;
             if (bitmap != null) {
-                if (crossfade) target.setAlpha(0.82f);
                 target.setImageBitmap(bitmap);
-                if (crossfade) target.animate().alpha(1f).setDuration(180).start();
             }
             onLoaded.accept(bitmap);
         });

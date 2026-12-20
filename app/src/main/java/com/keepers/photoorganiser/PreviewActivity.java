@@ -750,9 +750,11 @@ public final class PreviewActivity extends Activity {
         findViewById(R.id.preview_video_timeline).setVisibility(View.GONE);
         frontImage.setVisibility(View.VISIBLE);
         PreviewImageSizes sizes = PreviewImageSizes.forScreen(screen);
-        loader.loadProgressive(frontImage, photo, sizes.previewPixels(), sizes.fullPixels(), bitmap -> {
-            if (bitmap != null) frontImage.setVisibility(View.VISIBLE);
-        });
+        // The promoted surface already owns its progressive load. Keep its bitmap and
+        // allow the pending full image to arrive without starting over at thumbnail size.
+        if (!photo.equals(frontImage.getTag()) || frontImage.getDrawable() == null) {
+            loader.loadProgressive(frontImage, photo, sizes.previewPixels(), sizes.fullPixels(), bitmap -> {});
+        }
         updateRecommendation();
         showStackCarousel();
     }

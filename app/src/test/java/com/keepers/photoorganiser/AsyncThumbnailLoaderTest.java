@@ -82,4 +82,16 @@ public class AsyncThumbnailLoaderTest {
         assertEquals(20, ((android.graphics.drawable.BitmapDrawable)
                 target.getDrawable()).getBitmap().getWidth());
     }
+
+    @Test public void replacingPreviewWithFullImageDoesNotDimTheVisiblePhoto() {
+        ImageView target = new ImageView(RuntimeEnvironment.getApplication());
+        List<Float> visibleAlphas = new ArrayList<>();
+        AsyncThumbnailLoader loader = new AsyncThumbnailLoader(Runnable::run, Runnable::run,
+                (uri, size) -> Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888));
+
+        loader.loadProgressive(target, Uri.parse("content://media/photo/1"), 480, 2400,
+                bitmap -> visibleAlphas.add(target.getAlpha()));
+
+        assertEquals(List.of(1f, 1f), visibleAlphas);
+    }
 }
