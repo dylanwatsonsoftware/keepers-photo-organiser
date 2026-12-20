@@ -6,3 +6,6 @@ local.properties
 *.iml
 .DS_Store
 app/google-services.json
+.keepers-review/
+tools/photo-review/.venv/
+__pycache__/

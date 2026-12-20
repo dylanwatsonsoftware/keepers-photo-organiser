@@ -98,6 +98,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The packaged debug APK is at [`app/build/outputs/apk/debug/app-debug.apk`](app/build/outputs/apk/debug/app-debug.apk).
 
+For historical Google Photos favourites and comparisons, see the
+[local photo review tool](tools/photo-review/README.md).
+
 ## Build and test
 
 Requirements:

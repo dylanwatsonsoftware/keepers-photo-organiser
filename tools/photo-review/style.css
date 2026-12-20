@@ -1,0 +1,31 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #202124; color: #f3f1ed; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { max-width: 1200px; margin: auto; padding: 20px; }
+header { padding-bottom: 0; }
+h1, h2, p { margin: 0 0 10px; }
+p { color: #c9c7c3; }
+#drop, #compare, .group { border: 1px solid #494a4d; border-radius: 16px; padding: 16px; margin-bottom: 16px; background: #292a2d; }
+#drop { border: 2px dashed #81745d; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#drop p { width: 100%; margin: 0; }
+#drop.drag { background: #403b30; }
+button, .action, select { font: inherit; color: inherit; background: #383a3e; border: 1px solid #626367; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.action { display: inline-block; background: #e9c480; color: #27231c; text-decoration: none; font-weight: 600; border-color: transparent; }
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.action:focus-within, button:focus-visible, select:focus-visible { outline: 2px solid #9ac5ff; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; }
+.toolbar p { flex: 1; margin: 0; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.photo { min-width: 0; border: 1px solid #494a4d; border-radius: 12px; padding: 8px; background: #222326; }
+.photo img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #161719; border-radius: 8px; display: block; }
+.photo .image { padding: 0; border: 0; background: transparent; width: 100%; }
+.name { overflow-wrap: anywhere; font-size: .85rem; margin: 6px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.actions button { font-size: .8rem; padding: 6px; }
+button[aria-pressed=true] { background: #e9c480; color: #27231c; }
+.group h2, #compare h2 { font-size: 1.1rem; }
+#pair { margin-bottom: 12px; }
+dialog { max-width: 95vw; max-height: 95vh; background: #292a2d; color: inherit; border: 1px solid #626367; border-radius: 14px; }
+dialog img { display: block; max-width: 85vw; max-height: 75vh; object-fit: contain; margin: 10px auto; }
+dialog::backdrop { background: #000b; }
+[hidden] { display: none !important; }
